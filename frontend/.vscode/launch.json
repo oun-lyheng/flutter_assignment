@@ -1,0 +1,29 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Nike App (Chrome)",
+            "request": "launch",
+            "type": "dart",
+            "program": "lib/main.dart",
+            "args": ["-d", "chrome"],
+            "flutterMode": "debug"
+        },
+        {
+            "name": "Nike App (Android)",
+            "request": "launch",
+            "type": "dart",
+            "program": "lib/main.dart",
+            "args": ["-d", "android"],
+            "flutterMode": "debug"
+        },
+        {
+            "name": "Nike App (Windows)",
+            "request": "launch",
+            "type": "dart",
+            "program": "lib/main.dart",
+            "args": ["-d", "windows"],
+            "flutterMode": "debug"
+        }
+    ]
+}
