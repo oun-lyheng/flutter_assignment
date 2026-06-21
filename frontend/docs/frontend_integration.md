@@ -6,7 +6,7 @@ This developer guide describes the architectural design, folder structure, exter
 
 ## 1. External Packages (Dependencies Used)
 
-We added three key packages in [pubspec.yaml](file:///d:/Related%20to%20Lesson/Related%20To%20Major%20Lessons/Year%203%20Semester%202/flutter_major/e-commerce_app/frontend/pubspec.yaml) to handle fetching, session management, and state propagation:
+We added three key packages in [pubspec.yaml](../pubspec.yaml) to handle fetching, session management, and state propagation:
 
 | Package | Purpose / JavaScript Equivalent | Description |
 | :--- | :--- | :--- |
@@ -23,40 +23,59 @@ The application is structured following clean coding principles, separating data
 ```text
 frontend/lib/
 │
-├── main.dart                  # App bootstrap, initializes global State Providers
+├── main.dart                      # App bootstrap, initializes global State Providers
 │
-├── models/                    # Data entities / JSON deserialization classes
-│   ├── category_model.dart    # Category data schema
-│   ├── shoe_model.dart        # Product (shoe model) data schema
-│   ├── cart_item_model.dart   # Cart rows with nested Shoe references
-│   ├── notification_model.dart# System alerts ( Cambodians formatted dates)
-│   └── order_model.dart       # Order history, items list, and payments schemas
+├── models/                        # Data entities / JSON deserialization classes
+│   ├── cart_item_model.dart       # Cart item references and sizes/colors
+│   ├── category_model.dart        # Product categories
+│   ├── notification_model.dart    # System notifications
+│   ├── order_model.dart           # Orders and items details
+│   └── shoe_model.dart            # Products schema (shoes)
 │
-├── services/                  # Raw communication services
-│   └── api_service.dart       # HTTP client (attaches tokens, intercepts 401s to refresh)
+├── services/                      # Services & Data Drivers
+│   ├── api_service.dart           # HTTP API client wrapper (JWT handling)
+│   └── database_helper.dart       # Local SQLite wishlist storage
 │
-├── providers/                 # State Managers (stores business logic and notifies UI)
-│   ├── auth_provider.dart     # Manages logins, OTP activations, profile edits
-│   ├── product_provider.dart  # Manages product catalogs, category tabs, and filters
-│   ├── cart_provider.dart     # Manages cart items and checkouts
-│   ├── wishlist_provider.dart # Manages idempotent favorites toggles
-│   ├── notification_provider.dart# Manages alerts feeds
-│   └── order_provider.dart    # Manages history list and payment gateway simulations
+├── providers/                     # State Managers (stores business logic and notifies UI)
+│   ├── address_provider.dart      # Manages user addresses & Nominatim maps
+│   ├── auth_provider.dart         # Manages manual/Google logins, profile edits
+│   ├── cart_provider.dart         # Manages shopping cart and checkouts
+│   ├── notification_provider.dart # Manages user notification feed
+│   ├── order_provider.dart        # Manages transaction logs and payment processing
+│   ├── product_provider.dart      # Manages product listings & filters
+│   └── wishlist_provider.dart     # Manages favorites cache (remote + SQLite)
 │
-├── screen/                    # UI screens listening to Providers
-│   ├── splash_screen.dart     # Auto-login checking screen
-│   ├── sign_in_screen.dart    # Login form (redirects unverified users to OTP)
-│   ├── sign_up_screen.dart    # Registration form
-│   ├── otp_verification_screen.dart# OTP code verification entry
-│   ├── home_screen.dart       # Product grid feeds, category tab lists
-│   ├── detail_screen.dart     # Product swipe gallery carousel, size/color selectors
-│   ├── my_cart_screen.dart    # Cart editor list, checkout triggers, ABA PayWay sim
-│   ├── favourite_screen.dart  # Favorites dashboard
-│   ├── search_screen.dart     # Query search inputs
-│   └── notification_screen.dart# Alerts feed list
+├── screen/                        # UI screens listening to Providers
+│   ├── onboarding_screen.dart     # Welcome onboarding carousel
+│   ├── splash_screen.dart         # Auto-login loader
+│   ├── sign_in_screen.dart        # Login inputs
+│   ├── sign_up_screen.dart        # User registration form
+│   ├── forgot_password_screen.dart# Forgot password OTP requester
+│   ├── reset_code_verification_screen.dart # Password reset verification code entry
+│   ├── new_password_screen.dart   # Password reset new credential entry
+│   ├── otp_verification_screen.dart # Initial registration OTP verification
+│   ├── home_screen.dart           # Shoe catalog display feeds
+│   ├── search_screen.dart         # Search bar screen
+│   ├── detail_screen.dart         # Product detail gallery, colors, sizes
+│   ├── favourite_screen.dart      # Wishlist display screen
+│   ├── my_cart_screen.dart        # Shopping cart item editor
+│   ├── address_screen.dart        # Address catalog screen
+│   ├── map_picker_screen.dart     # OpenStreetMap drag-select interface
+│   ├── notification_screen.dart   # System notification list
+│   ├── order_history_screen.dart  # Previous purchases logs
+│   ├── settings_screen.dart       # App toggles and sign-out dialogs
+│   ├── profile_screen.dart        # Profile editor details and user removal
+│   ├── help_support_screen.dart   # FAQs and user guidelines support page
+│   ├── privacy_policy_screen.dart # Official user terms and policy page
+│   ├── checkout_webview_screen.dart # ABA payment redirection webview
+│   ├── aba_payment_sheet.dart     # Custom payment option bottom drawer
+│   └── admin_product_screen.dart  # Admin CRUD product panel
 │
-└── utils/
-    └── app_colors.dart        # Theme colors dictionary
+├── widgets/                       # Reusable custom UI components
+│   └── bottom_nav_bar.dart        # Persistent bottom navigation widget
+│
+└── utils/                         # Assets & Style helpers
+    └── app_colors.dart            # Global theme palette dictionary
 ```
 
 ---
@@ -77,7 +96,7 @@ graph TD
 
 ### Step-by-Step Request Lifecycle Example: Adding to Cart
 
-1. **User Action**: The user clicks "Add to Cart" on [detail_screen.dart](file:///d:/Related%20to%20Lesson/Related%20To%20Major%20Lessons/Year%203%20Semester%202/flutter_major/e-commerce_app/frontend/lib/screen/detail_screen.dart).
+1. **User Action**: The user clicks "Add to Cart" on [detail_screen.dart](../lib/screen/detail_screen.dart).
 2. **Page dispatches action**:
    ```dart
    final cartProvider = Provider.of<CartProvider>(context, listen: false);

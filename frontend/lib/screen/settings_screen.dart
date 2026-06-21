@@ -4,6 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../utils/app_colors.dart';
 import '../providers/auth_provider.dart';
 import '../providers/notification_provider.dart';
+import '../providers/wishlist_provider.dart';
 import 'sign_in_screen.dart';
 import 'privacy_policy_screen.dart';
 import 'help_support_screen.dart';
@@ -388,6 +389,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
             child: const Text('Sign Out', style: TextStyle(color: AppColors.red, fontWeight: FontWeight.bold)),
             onPressed: () async {
               Navigator.pop(ctx); // Close dialog
+              // Clear local SQLite wishlist cache on sign out
+              try {
+                Provider.of<WishlistProvider>(context, listen: false).clearLocalCache();
+              } catch (_) {}
               await authProvider.logout();
               if (mounted) {
                 Navigator.pushAndRemoveUntil(

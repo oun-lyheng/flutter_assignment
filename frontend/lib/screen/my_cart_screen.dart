@@ -292,9 +292,13 @@ class _MyCartScreenState extends State<MyCartScreen> {
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis),
                           const SizedBox(height: 2),
-                          Text('${product.category} • Size ${item.size}',
-                              style: TextStyle(
-                                  color: AppColors.grey, fontSize: 12)),
+                          Text(
+                            product.category.isNotEmpty
+                                ? '${product.category} • Size ${item.size} • Color ${AppColors.getColorName(item.color)}'
+                                : 'Size ${item.size} • Color ${AppColors.getColorName(item.color)}',
+                            style: TextStyle(
+                                color: AppColors.grey, fontSize: 13),
+                          ),
                           const SizedBox(height: 8),
                           Text('\$${product.price.toStringAsFixed(0)}',
                               style: const TextStyle(

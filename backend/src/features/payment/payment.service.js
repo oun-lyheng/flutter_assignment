@@ -182,6 +182,21 @@ exports.checkTransaction = async (userId, tranId) => {
       order.status = 'Completed';
       await order.save({ transaction: t });
 
+      // Expire all other duplicate pending orders for this user
+      await db.Order.update(
+        { status: 'Expired' },
+        {
+          where: {
+            userId: order.userId,
+            status: 'Pending',
+            id: { [db.Sequelize.Op.ne]: order.id }
+          },
+          transaction: t
+        }
+      );
+
+
+
       // Clear user cart
       await db.Cart.destroy({ where: { userId: order.userId }, transaction: t });
 
@@ -301,6 +316,21 @@ exports.handleWebhook = async (payload) => {
 
       await payment.save({ transaction: t });
       await order.save({ transaction: t });
+
+      // Expire all other duplicate pending orders for this user
+      await db.Order.update(
+        { status: 'Expired' },
+        {
+          where: {
+            userId: order.userId,
+            status: 'Pending',
+            id: { [db.Sequelize.Op.ne]: order.id }
+          },
+          transaction: t
+        }
+      );
+
+
 
       await db.Cart.destroy({ where: { userId: order.userId }, transaction: t });
 

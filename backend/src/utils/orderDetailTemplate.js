@@ -21,10 +21,16 @@ const getColorName = (hex) => {
     '#4CAF50': 'Green',
     '#757575': 'Grey',
     '#FF9800': 'Orange',
+    '#CCCCCC': 'Grey',
+    '#FF4400': 'Orange',
+    '#00FF00': 'Green',
+    '#0000FF': 'Blue',
+    '#E5A93C': 'Yellow',
+    '#FF0055': 'Pink',
+    '#FF00FF': 'Pink',
+    '#004C8F': 'Dark Blue',
     // Standard fallbacks
     '#FF0000': 'Red',
-    '#0000FF': 'Blue',
-    '#00FF00': 'Green',
     '#808080': 'Grey',
   };
 

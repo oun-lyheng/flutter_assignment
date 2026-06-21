@@ -290,8 +290,8 @@ class _OrderHistoryScreenState extends State<OrderHistoryScreen> {
                           ),
                           const SizedBox(height: 2),
                           Text(
-                            'Size ${item.size} • Color ${item.color} • Qty ${item.quantity}',
-                            style: TextStyle(color: AppColors.grey, fontSize: 11),
+                            'Size ${item.size} • Color ${AppColors.getColorName(item.color)} • Qty ${item.quantity}',
+                            style: TextStyle(color: AppColors.grey, fontSize: 12),
                           ),
                         ],
                       ),

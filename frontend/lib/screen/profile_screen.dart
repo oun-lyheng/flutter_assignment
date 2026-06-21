@@ -11,7 +11,6 @@ import 'notification_screen.dart';
 import 'order_history_screen.dart';
 import 'admin_product_screen.dart';
 import 'address_screen.dart';
-import 'payment_methods_screen.dart';
 import 'help_support_screen.dart';
 import 'privacy_policy_screen.dart';
 import 'settings_screen.dart';
@@ -485,12 +484,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
         Navigator.push(
           context,
           MaterialPageRoute(builder: (_) => const AddressScreen()),
-        );
-      }),
-      _MenuItemData(Icons.credit_card_outlined, 'Payment Methods', 'Cards and wallets', () {
-        Navigator.push(
-          context,
-          MaterialPageRoute(builder: (_) => const PaymentMethodsScreen()),
         );
       }),
       _MenuItemData(Icons.notifications_outlined, 'Notifications', 'Push & email preferences', () {

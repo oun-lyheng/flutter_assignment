@@ -80,6 +80,26 @@ exports.checkout = async (userId) => {
  * Get all order history for a user
  */
 exports.getOrders = async (userId) => {
+  // Check for the latest completed order
+  const latestCompletedOrder = await db.Order.findOne({
+    where: { userId, status: 'Completed' },
+    order: [['createdAt', 'DESC']]
+  });
+
+  if (latestCompletedOrder) {
+    // Retroactively expire any pending orders created before this completed order
+    await db.Order.update(
+      { status: 'Expired' },
+      {
+        where: {
+          userId,
+          status: 'Pending',
+          createdAt: { [db.Sequelize.Op.lt]: latestCompletedOrder.createdAt }
+        }
+      }
+    );
+  }
+
   return await db.Order.findAll({
     where: { userId },
     include: [
@@ -135,6 +155,20 @@ exports.payOrder = async (userId, orderId, paymentMethod, transactionId, apipayw
     // Update Order status
     order.status = 'Completed';
     await order.save({ transaction: t });
+
+    // Expire all other duplicate pending orders for this user
+    await db.Order.update(
+      { status: 'Expired' },
+      {
+        where: {
+          userId,
+          status: 'Pending',
+          id: { [db.Sequelize.Op.ne]: orderId }
+        },
+        transaction: t
+      }
+    );
+
 
     // Update Payment status & transaction reference
     const payment = order.payment;
